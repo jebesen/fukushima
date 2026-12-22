@@ -19,12 +19,12 @@
      "why": ""
     },
     {
-     "text": "6 reactores y 5840 MW de potencia instalada",
+     "text": "6 reactores y 4696 MW de potencia instalada",
      "correct": true,
-     "why": "<small>Con seis reactores nucleares, todos ellos operados por la empresa TEPCO y con una potencia total de 5840 MW, la central nuclear de Fukushima Dai-ichi es una de las centrales más grandes del mundo.</small>"
+     "why": "Con seis reactores nucleares, todos ellos operados por la empresa TEPCO y con una potencia total de 4696 MW (460 + 4 × 784 + 1100), la central nuclear de Fukushima Dai-ichi es una de las centrales más grandes del mundo."
     },
     {
-     "text": "5 reactores y 5840 MW de potencia instalada",
+     "text": "5 reactores y 4696 MW de potencia instalada",
      "correct": false,
      "why": ""
     }
@@ -49,7 +49,7 @@
     {
      "text": "Condensador de aislamiento (Isolation Condenser IC)",
      "correct": true,
-     "why": "<small>Cuando que el reactor queda aislado de la turbina y el condensador se activa el Condensador de Aislamiento (IC) o el Sistema de refrigeración del núcleo aislado (RCIC)</small>"
+     "why": "Cuando que el reactor queda aislado de la turbina y el condensador se activa el Condensador de Aislamiento (IC) o el Sistema de refrigeración del núcleo aislado (RCIC)"
     },
     {
      "text": "Sistema de inyección de refrigerante a baja presión (LPCI)",
@@ -77,7 +77,7 @@
     {
      "text": "Mantener bajos los costos de funcionamiento de las bombas de agua de mar.",
      "correct": true,
-     "why": ""
+     "why": "TEPCO rebajó 25 metros el acantilado, que tenía 35, para apoyar los reactores sobre roca sólida y para reducir el coste de funcionamiento de las bombas de agua de mar."
     },
     {
      "text": "Facilitar el acceso por mar de los cargueros de transporte.",
@@ -105,7 +105,7 @@
     {
      "text": "Unidad 3",
      "correct": true,
-     "why": "<small>Cuando ocurrió el terremoto, los tres reactores de las unidades 1, 2 y 3 estaban en funcionamiento normal a la potencia nominal, mientras que las unidades 4, 5 y 6 se encontraban en diferentes etapas de reabastecimiento planificado y parada por inspección periódica.</small>"
+     "why": "Cuando ocurrió el terremoto, los tres reactores de las unidades 1, 2 y 3 estaban en funcionamiento normal a la potencia nominal, mientras que las unidades 4, 5 y 6 se encontraban en diferentes etapas de reabastecimiento planificado y parada por inspección periódica."
     },
     {
      "text": "Unidad 4",
@@ -148,7 +148,7 @@
     {
      "text": "Para aliviar la sobrepresión de la contención primaria.",
      "correct": true,
-     "why": "<small>Como una medida para mejorar la capacidad de hacer frente a accidentes graves se instaló un sistema de venteo en las unidades de la central nuclear Fukushima Dai-ichi en la década de 1990, tras una decisión reguladora. El propósito del sistema de venteo de la contención es aliviar la sobrepresión de la contención primaria.</small>"
+     "why": "Como una medida para mejorar la capacidad de hacer frente a accidentes graves se instaló un sistema de venteo en las unidades de la central nuclear Fukushima Dai-ichi en la década de 1990, tras una decisión reguladora. El propósito del sistema de venteo de la contención es aliviar la sobrepresión de la contención primaria."
     }
    ]
   },
@@ -161,7 +161,7 @@
     {
      "text": "Reactor 1",
      "correct": true,
-     "why": "<small>El condensador de aislamiento para la refrigeración pasiva del núcleo estaba presente en el reactor 1. Los reactores del 2 al 6 contaban con un sistema de refrigeración del núcleo del reactor aislado.</small>"
+     "why": "El condensador de aislamiento para la refrigeración pasiva del núcleo estaba presente en el reactor 1. Los reactores del 2 al 6 contaban con un sistema de refrigeración del núcleo del reactor aislado."
     },
     {
      "text": "Reactor 2",
@@ -187,24 +187,24 @@
    "multiple": false,
    "options": [
     {
-     "text": "7,9 MW",
+     "text": "7,9 Mw",
      "correct": false,
      "why": ""
     },
     {
-     "text": "8,3 MW",
+     "text": "8,3 Mw",
      "correct": false,
      "why": ""
     },
     {
-     "text": "8,8 MW",
+     "text": "8,8 Mw",
      "correct": false,
      "why": ""
     },
     {
-     "text": "9 MW",
+     "text": "9 Mw",
      "correct": true,
-     "why": "<small>En un primer momento se calculó la magnitud del terremoto en 7,9 grados MW, que fue posteriormente incrementada a 8,8, después a 8,9 grados por el Servicio Geológico de los Estados Unidos (USGS). Finalmente a 9,0 grados MW, confirmado por la JMA y el USGS.</small>"
+     "why": "En un primer momento se calculó la magnitud del terremoto en 7,9 Mw, que fue posteriormente incrementada a 8,8, después a 8,9 por el Servicio Geológico de los Estados Unidos (USGS). Finalmente a 9,0 Mw, confirmado por la JMA y el USGS."
     }
    ]
   },
@@ -215,22 +215,22 @@
    "multiple": false,
    "options": [
     {
-     "text": "6,3 MW",
+     "text": "6,3 Mw",
      "correct": false,
      "why": ""
     },
     {
-     "text": "7,1 MW",
+     "text": "7,1 Mw",
      "correct": true,
-     "why": "<small>La central nuclear de Fukushima Dai-ichi se diseñó teniendo en cuenta que se encontraba en una zona de posible actividad sísmica y considerando una magnitud máxima de diseño de 7,1 para un terremoto.</small>"
+     "why": "La central nuclear de Fukushima Dai-ichi se diseñó teniendo en cuenta que se encontraba en una zona de posible actividad sísmica y considerando una magnitud máxima de diseño de 7,1 para un terremoto."
     },
     {
-     "text": "8,6 MW",
+     "text": "8,6 Mw",
      "correct": false,
      "why": ""
     },
     {
-     "text": "8,9 MW",
+     "text": "8,9 Mw",
      "correct": false,
      "why": ""
     }
@@ -245,7 +245,7 @@
     {
      "text": "15 metros",
      "correct": true,
-     "why": "<small>Las olas del tsunami comenzaron a llegar a la central nuclear de Fukushima Dai-ichi alrededor de 40 minutos después del terremoto. El emplazamiento quedó protegido de la primera ola, de una altura de subida de entre 4 y 5 metros, por la barrera de diques marítimos diseñados para proteger la costa contra un tsunami de una altura máxima de 5,5 metros. Sin embargo, unos 10 minutos después, una segunda ola, la más grande de todas, de una subida de entre 14 y 15 metros, superó los diques e inundó el emplazamiento.</small>"
+     "why": "Las olas del tsunami comenzaron a llegar a la central nuclear de Fukushima Dai-ichi alrededor de 40 minutos después del terremoto. El emplazamiento quedó protegido de la primera ola, de una altura de subida de entre 4 y 5 metros, por la barrera de diques marítimos diseñados para proteger la costa contra un tsunami de una altura máxima de 5,7 metros. Sin embargo, unos 10 minutos después, una segunda ola, la más grande de todas, de una subida de entre 14 y 15 metros, superó los diques e inundó el emplazamiento."
     },
     {
      "text": "12 metros",
@@ -283,7 +283,7 @@
     {
      "text": "50 minutos",
      "correct": true,
-     "why": ""
+     "why": "La primera ola llegó unos 40 minutos después del terremoto y no superó los diques. Unos 10 minutos más tarde llegó la segunda, de 14 a 15 metros, que inundó la central."
     }
    ]
   }

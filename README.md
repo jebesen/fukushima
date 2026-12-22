@@ -4,9 +4,10 @@ Curso abierto en español (UNED) como **web estática instalable (PWA)**: HTML, 
 de compilación. Se publica tal cual en GitHub Pages.
 
 - Enrutado por *hash* (`#/3/3`): no necesita configuración del servidor.
-- Responsive, modo claro/oscuro, buscador (Ctrl+K o «/»), progreso guardado en el dispositivo y barra de navegación en móvil.
+- Responsive, modo claro/oscuro, buscador (Ctrl+K o «/»), progreso guardado en el dispositivo, repaso de preguntas falladas,
+  resumen imprimible (`#/resumen`) y barra de navegación en móvil.
 - **Instalable** y con funcionamiento sin conexión para la interfaz y todos los textos; las imágenes se guardan al visitarlas.
-  Los vídeos de YouTube requieren conexión.
+  Los vídeos requieren conexión; el reproductor solo se carga al pulsar la carátula.
 
 ## Estructura
 
@@ -34,7 +35,7 @@ El contenido se edita **directamente** en estos ficheros; no hay ningún paso de
 | Texto de un apartado | `content/<unidad>/<apartado>.html` (HTML sencillo: `<p>`, `<h2 class="sec">`, `<figure>`…) |
 | Preguntas de un test | `content/<unidad>/auto.json` (`correct: true` marca la respuesta correcta) |
 | Títulos o índice del curso | `data/course.json` |
-| Imágenes | `assets/images/<unidad>/` y la etiqueta `<img>` correspondiente |
+| Imágenes | `assets/images/<unidad>/` (mejor en WebP) y la etiqueta `<img>` correspondiente. Si sustituyes una imagen, **ponle otro nombre**: los móviles conservan las ya descargadas |
 | Fecha de la portada, contador, formulario | `js/config.js` |
 
 Después de cambiar texto o tests, reconstruye el índice del buscador:
@@ -60,7 +61,7 @@ git commit -m "Descripción del cambio"
 git push
 ```
 
-Y **sube el número de `VERSION` en `sw.js`** (`'v9'` → `'v10'`…) cada vez que publiques cambios: los móviles con la app instalada
+Y **sube el número de `VERSION` en `sw.js`** (`'v10'` → `'v11'`…) cada vez que publiques cambios: los móviles con la app instalada
 verán el aviso «Hay una nueva versión del curso» y actualizarán con un toque. Si no cambia `VERSION`, pueden seguir viendo la versión anterior.
 
 Para ver tu comentario en la hoja o las visitas, no hay que hacer nada más (ver el apartado siguiente).

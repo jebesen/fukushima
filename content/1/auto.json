@@ -16,7 +16,7 @@
     {
      "text": "1951",
      "correct": true,
-     "why": "<small>En 1951 entró en funcionamiento el primer reactor que producía electricidad, el EBR-1 en el laboratorio nacional de Los Álamos (EEUU). En 1956 se puso en operación el primer reactor de producción eléctrica en Europa, Calder Hall (UK).</small>"
+     "why": "En 1951 entró en funcionamiento el primer reactor que producía electricidad, el EBR-I, del Laboratorio Nacional Argonne, en Idaho (EEUU). En 1956 se puso en operación el primer reactor de producción eléctrica en Europa, Calder Hall (UK)."
     },
     {
      "text": "1971",
@@ -39,7 +39,7 @@
     {
      "text": "9%",
      "correct": true,
-     "why": "<small>La energía nuclear aporta en torno al 9% de la electricidad mundial (8,4% según el OIEA y 8,9% según Ember, en 2025). El carbón aporta un 33%, el gas natural un 22%, la hidráulica un 14%, la solar un 8,7% y la eólica un 8,5%.</small>"
+     "why": "La energía nuclear aporta en torno al 9% de la electricidad mundial (8,4% según el OIEA y 8,9% según Ember, en 2025). El carbón aporta un 33%, el gas natural un 22%, la hidráulica un 14%, la solar un 8,7% y la eólica un 8,5%."
     },
     {
      "text": "5%",
@@ -82,7 +82,7 @@
     {
      "text": "En España existen 7 reactores nucleares en funcionamiento con 7100 MW de potencia instalada aproximadamente.",
      "correct": true,
-     "why": "<small>Los 7 reactores en funcionamiento son: Almaraz I y II, Ascó I y II, Cofrentes, Trillo I y Vandellós II. Entre todas las centrales nucleares españolas suman una potencia de unos 7.100 MW (7.123 MW netos), que en 2025 cubrió, aproximadamente, un 19% de la electricidad del país.</small>"
+     "why": "Los 7 reactores en funcionamiento son: Almaraz I y II, Ascó I y II, Cofrentes, Trillo I y Vandellós II. Entre todas las centrales nucleares españolas suman una potencia de unos 7.100 MW (7.123 MW netos), que en 2025 cubrió, aproximadamente, un 19% de la electricidad del país."
     }
    ]
   },
@@ -105,7 +105,7 @@
     {
      "text": "Bario-144.",
      "correct": false,
-     "why": "<small>Los materiales fisibles son los elementos que tienen capacidad de fisionarse. El bario-144 no posee esa capacidad.</small>"
+     "why": "Los materiales fisibles son los elementos que tienen capacidad de fisionarse. El bario-144 no posee esa capacidad."
     },
     {
      "text": "Uranio-233.",
@@ -133,7 +133,7 @@
     {
      "text": "5 años.",
      "correct": true,
-     "why": "<small>Normalmente, el combustible gastado del reactor pasa cinco años en una piscina refrigerándose antes de poder ser almacenado en contenedores, debido al elevado calor residual.</small>"
+     "why": "Normalmente, el combustible gastado del reactor pasa cinco años en una piscina refrigerándose antes de poder ser almacenado en contenedores, debido al elevado calor residual."
     },
     {
      "text": "3 años.",
@@ -151,7 +151,7 @@
     {
      "text": "Reactor de agua a presión PWR.",
      "correct": true,
-     "why": "<small>En este tipo de centrales nucleares, el agua circula en estado líquido y a muy alta presión por el llamado “circuito primario” por medio de unas bombas que la impulsan a través del núcleo del reactor donde se calienta antes de dirigirse a los generadores de vapor. Dentro de los generadores de vapor, por el exterior de estos tubos circula el agua del circuito secundario, de manera que el agua a alta temperatura del circuito primario calienta el agua del circuito secundario hasta convertirla en vapor.</small>"
+     "why": "En este tipo de centrales nucleares, el agua circula en estado líquido y a muy alta presión por el llamado “circuito primario” por medio de unas bombas que la impulsan a través del núcleo del reactor donde se calienta antes de dirigirse a los generadores de vapor. Dentro de los generadores de vapor, por el exterior de estos tubos circula el agua del circuito secundario, de manera que el agua a alta temperatura del circuito primario calienta el agua del circuito secundario hasta convertirla en vapor."
     },
     {
      "text": "Reactor de agua en ebullición BWR.",
@@ -174,7 +174,7 @@
     {
      "text": "La función del moderador es disminuir la velocidad de los neutrones para aumentar la probabilidad de fisión.",
      "correct": true,
-     "why": "<small>Los neutrones producidos en la fisión tienen una elevada energía en forma de velocidad. Para que se produzcan nuevos choques conviene disminuir su velocidad de modo que aumente la probabilidad de que sean capturados por otro átomo fisionable y no se rompa la reacción en cadena.</small>"
+     "why": "Los neutrones producidos en la fisión tienen una elevada energía en forma de velocidad. Para que se produzcan nuevos choques conviene disminuir su velocidad de modo que aumente la probabilidad de que sean capturados por otro átomo fisionable y no se rompa la reacción en cadena."
     },
     {
      "text": "Es importante que el refrigerante tenga una alta capacidad de absorción de neutrones.",
@@ -191,7 +191,7 @@
   {
    "n": 8,
    "text": "¿Qué es esto?",
-   "image": "assets/images/1/17.jpg",
+   "image": "assets/images/1/17.webp",
    "multiple": false,
    "options": [
     {
@@ -202,7 +202,7 @@
     {
      "text": "Un elemento de combustible",
      "correct": true,
-     "why": "<small>Un elemento combustible es un conjunto de barras combustibles agrupadas homogéneamente en matrices cuadradas o hexagonales.</small>"
+     "why": "Un elemento combustible es un conjunto de barras combustibles agrupadas homogéneamente en matrices cuadradas o hexagonales."
     },
     {
      "text": "El reflector.",
@@ -225,7 +225,7 @@
     {
      "text": "4 metros",
      "correct": true,
-     "why": "<small>La altura total de las barras puede alcanzar 4 m. Por ello, es necesario un soporte que mantenga la estructura vertical de todas las barras y la colocación a distintas alturas de unos dispositivos espaciadores, las rejillas.</small>"
+     "why": "La altura total de las barras puede alcanzar 4 m. Por ello, es necesario un soporte que mantenga la estructura vertical de todas las barras y la colocación a distintas alturas de unos dispositivos espaciadores, las rejillas."
     },
     {
      "text": "10 metros",
@@ -263,7 +263,7 @@
     {
      "text": "Por la parte inferior.",
      "correct": true,
-     "why": "<small>En los reactores tipo BWR, las barras de control están situadas y se introducen por la parte inferior de la vasija. Esto es así dado que el acceso al núcleo del reactor es imposible desde la parte superior de la vasija, debido a la presencia de los separadores y secadores de vapor. El movimiento de introducción o extracción de las barras de control para regular el reactor se realiza mediante un sistema hidráulico, maniobrado desde el exterior.</small>"
+     "why": "En los reactores tipo BWR, las barras de control están situadas y se introducen por la parte inferior de la vasija. Esto es así dado que el acceso al núcleo del reactor es imposible desde la parte superior de la vasija, debido a la presencia de los separadores y secadores de vapor. El movimiento de introducción o extracción de las barras de control para regular el reactor se realiza mediante un sistema hidráulico, maniobrado desde el exterior."
     }
    ]
   }

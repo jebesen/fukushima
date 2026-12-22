@@ -21,7 +21,7 @@
     {
      "text": "Consecuencias de alcance local, radiación menor al exterior, daños importantes en el núcleo o exposición mortal de un trabajador.",
      "correct": true,
-     "why": ""
+     "why": "En la escala INES, el nivel 4 es un «accidente con consecuencias de alcance local». Es el primero de los niveles que se consideran accidente; los niveles 1 a 3 son incidentes."
     },
     {
      "text": "Accidente importante. Emisiones importantes de radiación al exterior.",
@@ -49,7 +49,7 @@
     {
      "text": "Se reduce el flujo de refrigerante empeorando la situación al aumentar más la temperatura.",
      "correct": true,
-     "why": "<small>El hinchado de las vainas puede bloquear una parte importante del área de flujo del núcleo y reducir el flujo de refrigerante, empeorando la situación. </small>"
+     "why": "El hinchado de las vainas puede bloquear una parte importante del área de flujo del núcleo y reducir el flujo de refrigerante, empeorando la situación. "
     }
    ]
   },
@@ -77,7 +77,7 @@
     {
      "text": "La combinación de varios de los anteriores.",
      "correct": true,
-     "why": ""
+     "why": "La fusión del núcleo puede deberse a la pérdida de control de la presión, a la pérdida de refrigerante, a un aumento inadvertido de la potencia, a un incendio o a la combinación de varios de estos fallos."
     }
    ]
   },
@@ -95,7 +95,7 @@
     {
      "text": "Nivel 5.",
      "correct": true,
-     "why": "<small>Aunque el núcleo del reactor nuclear quedó fuertemente dañado tuvo un escape limitado de productos radiactivos al exterior. El accidente fue clasificado como nivel 5 en la Escala Internacional de Sucesos Nucleares (INES).</small>"
+     "why": "Aunque el núcleo del reactor nuclear quedó fuertemente dañado tuvo un escape limitado de productos radiactivos al exterior. El accidente fue clasificado como nivel 5 en la Escala Internacional de Sucesos Nucleares (INES)."
     },
     {
      "text": "Nivel 6.",
@@ -133,7 +133,7 @@
     {
      "text": "CN Vandellós.",
      "correct": true,
-     "why": "<small>El 19 de octubre de 1989 se declaró un incendio en la zona de turbinas de la central nuclear de Vandellós, calificado a posteriori como incidente de nivel 3 en la escala INES (\"incidente importante\"), es decir, no provocó emisión de radiactividad al exterior. </small>"
+     "why": "El 19 de octubre de 1989 se declaró un incendio en la zona de turbinas de la central nuclear de Vandellós, calificado a posteriori como incidente de nivel 3 en la escala INES (\"incidente importante\"), es decir, no provocó emisión de radiactividad al exterior. "
     }
    ]
   },
@@ -146,7 +146,7 @@
     {
      "text": "6 horas después del accidente y con un radio de 2 km alrededor de la central.",
      "correct": true,
-     "why": ""
+     "why": "A las 20:50, unas 6 horas después del terremoto, la prefectura ordenó evacuar 2 km alrededor de la central. A las 21:23 el primer ministro amplió la evacuación a 3 km."
     },
     {
      "text": "7 horas después del accidente y con un radio de 3 km alrededor de la central.",
@@ -189,7 +189,7 @@
     {
      "text": "Reactor U1.",
      "correct": true,
-     "why": "<small>A las 06:50 del sábado 12 de marzo el núcleo del reactor de la unidad U1 ya se ha fundido completamente y se está precipitando al fondo de la vasija, aunque esta información es desconocida en ese momento.</small>"
+     "why": "A las 06:50 del sábado 12 de marzo el núcleo del reactor de la unidad U1 ya se ha fundido completamente y se está precipitando al fondo de la vasija, aunque esta información es desconocida en ese momento."
     }
    ]
   },
@@ -207,7 +207,7 @@
     {
      "text": "Presencia de hidrógeno procedente de la U3.",
      "correct": true,
-     "why": "<small>Aunque inicialmente se pensó en que se había evaporado y secado la piscina exponiendo el combustible, posteriormente se descubrió que la explosión fue debida a hidrógeno debido al venteo del reactor de la unidad U3, ya que las unidades U3 y U4 comparten instalaciones.</small>"
+     "why": "Aunque inicialmente se pensó en que se había evaporado y secado la piscina exponiendo el combustible, posteriormente se descubrió que la explosión fue debida a hidrógeno debido al venteo del reactor de la unidad U3, ya que las unidades U3 y U4 comparten instalaciones."
     },
     {
      "text": "Presencia de hidrógeno procedente de la U2.",
@@ -223,9 +223,9 @@
    "multiple": false,
    "options": [
     {
-     "text": "Un tercio.",
+     "text": "Alrededor de una décima parte.",
      "correct": true,
-     "why": "<small>En Three Mile Island se emitieron 560 GBq (Gigabecquerels) y en Chernobyl 1760 PBq. Esto significa que en Fukushima se emitió un millón de veces más yodo-131 que en Three Mile Island y alrededor de un tercio de lo emitido en Chernobyl. </small>"
+     "why": "En Chernobyl se emitieron unos 1760 PBq y en Fukushima entre 100 y 400 PBq. El Ministerio de Medio Ambiente de Japón calcula una relación de 0,09, es decir, cerca de una décima parte."
     },
     {
      "text": "La mitad.",
@@ -238,7 +238,7 @@
      "why": ""
     },
     {
-     "text": "Un cuarto.",
+     "text": "Aproximadamente la misma cantidad.",
      "correct": false,
      "why": ""
     }
@@ -263,7 +263,7 @@
     {
      "text": "200000 personas aproximadamente.",
      "correct": true,
-     "why": ""
+     "why": "Se evacuaron unas 200000 personas de un área de 24 km alrededor de Three Mile Island, más que en Fukushima (88700) y que en Chernobyl (116000), según la tabla del apartado 3.4."
     }
    ]
   }

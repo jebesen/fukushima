@@ -16,7 +16,7 @@
     {
      "text": "Radiaciones beta.",
      "correct": true,
-     "why": "<small>Las radiaciones alfa no son capaces de traspasar ni siquiera una hoja de papel, mientras que los rayos X y Gamma traspasan la lámina de aluminio y se requiere una lámina de plomo de suficiente grosor para frenarlos. Los neutrones son ionizantes de forma indirecta y se necesitaría una gruesa pared de hormigón o determinados elementos químicos para pararlos.</small>"
+     "why": "Las radiaciones alfa no son capaces de traspasar ni siquiera una hoja de papel, mientras que los rayos X y Gamma traspasan la lámina de aluminio y se requiere una lámina de plomo de suficiente grosor para frenarlos. Los neutrones son ionizantes de forma indirecta y se necesitaría una gruesa pared de hormigón o determinados elementos químicos para pararlos."
     },
     {
      "text": "Radiaciones X y Gamma.",
@@ -39,7 +39,7 @@
     {
      "text": "… se refiere a los riesgos y no sólo al efecto biológico.",
      "correct": true,
-     "why": "<small>Como no todos los tejidos de nuestro organismo son igual de sensibles a la radiación y por tanto no todos ellos contribuirán de igual forma al perjuicio que la exposición tendrá en nuestra salud, se ha definido la magnitud Dosis Efectiva, para tener en cuenta este factor.</small>"
+     "why": "Como no todos los tejidos de nuestro organismo son igual de sensibles a la radiación y por tanto no todos ellos contribuirán de igual forma al perjuicio que la exposición tendrá en nuestra salud, se ha definido la magnitud Dosis Efectiva, para tener en cuenta este factor."
     },
     {
      "text": "… se mide en Grays.",
@@ -82,7 +82,7 @@
     {
      "text": "En los efectos no estocásticos las lesiones son más severas cuanto mayor sea la cantidad de radiación recibida.",
      "correct": true,
-     "why": "<small>En los efectos no estocásticos (causales) la gravedad depende de la dosis recibida.</small>"
+     "why": "En los efectos no estocásticos (causales) la gravedad depende de la dosis recibida."
     }
    ]
   },
@@ -93,22 +93,22 @@
    "multiple": false,
    "options": [
     {
-     "text": "500 mSV",
+     "text": "500 mSv",
      "correct": false,
      "why": ""
     },
     {
-     "text": "10000 msV",
+     "text": "10000 mSv",
      "correct": false,
      "why": ""
     },
     {
-     "text": "4000 msV",
+     "text": "4000 mSv",
      "correct": true,
-     "why": "<small>4000 msV aseguran la muerte en el 50% de los casos. Con dosis de 10000 msV la muerte se da en el 100% de los casos.</small>"
+     "why": "4000 mSv aseguran la muerte en el 50% de los casos. Con dosis de 10000 mSv la muerte se da en el 100% de los casos."
     },
     {
-     "text": "2000 msV",
+     "text": "2000 mSv",
      "correct": false,
      "why": ""
     }
@@ -128,7 +128,7 @@
     {
      "text": "El cesio-137 es muy soluble en agua.",
      "correct": true,
-     "why": ""
+     "why": "El yodo-131 tiene una semivida de 8,02 días y se acumula en la glándula tiroides. El cesio-137 tiene una semivida de unos 30 años, es muy soluble en agua y se reparte por todo el organismo."
     },
     {
      "text": "El cesio-137 tiene una semivida de 25,6 años.",
@@ -156,7 +156,7 @@
     {
      "text": "Entre 100 y 400 PBq",
      "correct": true,
-     "why": "<small>La actividad total media del yodo-131 emitido fue de entre 100 y 400 PBq (entre 90 y 700 PBq según primeras estimaciones)</small>"
+     "why": "La actividad total media del yodo-131 emitido fue de entre 100 y 400 PBq (entre 90 y 700 PBq según primeras estimaciones)"
     },
     {
      "text": "Entre 400 y 700 PBq",
@@ -184,7 +184,7 @@
     {
      "text": "El efecto más importante del accidente desde el punto de vista de la salud es el que se produce en el bienestar mental y social y que guarda relación con el enorme impacto del sismo, el tsunami y el accidente nuclear.",
      "correct": true,
-     "why": ""
+     "why": "Es la conclusión del UNSCEAR, que además no prevé un aumento discernible de los efectos en la salud relacionados con la radiación entre la población general expuesta y su descendencia. Sí se informó de trastornos psicológicos entre la población afectada."
     },
     {
      "text": "No se ha informado de trastornos psicológicos entre la población afectada por el accidente nuclear.",
@@ -212,7 +212,7 @@
     {
      "text": "Oeste.",
      "correct": true,
-     "why": "<small>Las emisiones que se produjeron el 12, 14 y 15 de marzo fueron transportadas por el viento tierra adentro, y los radionucleidos correspondientes, en particular el yodo-131, el cesio-134 y el cesio-137, se depositaron sobre el suelo.</small>"
+     "why": "Las emisiones que se produjeron el 12, 14 y 15 de marzo fueron transportadas por el viento tierra adentro, y los radionucleidos correspondientes, en particular el yodo-131, el cesio-134 y el cesio-137, se depositaron sobre el suelo."
     },
     {
      "text": "Sur.",
@@ -230,7 +230,7 @@
     {
      "text": "Situaciones inesperadas, que demandan una atención urgente.",
      "correct": true,
-     "why": "<small>Como las que pueden sobrevenir durante la operación de una situación planificada (accidente) o de un acto malévolo.</small>"
+     "why": "Como las que pueden sobrevenir durante la operación de una situación planificada (accidente) o de un acto malévolo."
     },
     {
      "text": "Situaciones que involucran la introducción y la operación planificada de fuentes.",
@@ -253,7 +253,7 @@
     {
      "text": "La Red de Estaciones Automáticas (REA)",
      "correct": true,
-     "why": "<small>La red REA también da la alerta en caso de incidente o accidente radiológico.</small>"
+     "why": "La red REA también da la alerta en caso de incidente o accidente radiológico."
     },
     {
      "text": "La Red de Estaciones de Muestreo (REM)",

@@ -39,7 +39,7 @@
    "extras": [
     {
      "id": "pro1",
-     "title": "1.1 Contenido extra",
+     "title": "Extra 1.1. Breve historia de la física nuclear",
      "parent": "1"
     }
    ]
@@ -82,17 +82,17 @@
    "extras": [
     {
      "id": "pro1",
-     "title": "2.1 Contenido extra",
+     "title": "Extra 2.1. Estructura de la industria nuclear nipona",
      "parent": "1"
     },
     {
      "id": "pro2",
-     "title": "2.1 Contenido extra",
+     "title": "Extra 2.1. Especificaciones de los reactores",
      "parent": "1"
     },
     {
      "id": "pro3",
-     "title": "2.3 Contenido extra",
+     "title": "Extra 2.3. Panel informativo del terremoto",
      "parent": "3"
     }
    ]
@@ -123,7 +123,7 @@
     },
     {
      "id": "4",
-     "title": "3.4 Comparativa con los accidente de Chernobyl y Three Mile Island",
+     "title": "3.4 Comparativa con los accidentes de Chernobyl y Three Mile Island",
      "type": "lesson"
     },
     {
@@ -135,7 +135,7 @@
    "extras": [
     {
      "id": "pro1",
-     "title": "3.1 Contenido extra",
+     "title": "Extra 3.1. La parada de emergencia (SCRAM)",
      "parent": "1"
     }
    ]
@@ -178,17 +178,17 @@
    "extras": [
     {
      "id": "pro1",
-     "title": "4.1 Contenido extra",
+     "title": "Extra 4.1. Radiación cósmica",
      "parent": "1"
     },
     {
      "id": "pro2",
-     "title": "4.2 Contenido extra",
+     "title": "Extra 4.1. Dosímetros",
      "parent": "1"
     },
     {
      "id": "pro3",
-     "title": "4.3 Contenido extra",
+     "title": "Extra 4.4. Planes de emergencia en España",
      "parent": "4"
     }
    ]
@@ -268,7 +268,7 @@
    "extras": [
     {
      "id": "pro1",
-     "title": "6.1 Contenido extra",
+     "title": "Extra 6.3. Los robots en Fukushima",
      "parent": "3"
     }
    ]

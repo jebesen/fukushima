@@ -35,20 +35,41 @@ async function init() {
   }
   course.units.forEach((u) => u.lessons.forEach((l) => flat.push({ u: u.id, l: l.id, title: l.title, type: l.type, unit: u })));
   renderSidebar();
-  addEventListener('hashchange', route);
-  route();
+  history.scrollRestoration = 'manual'; // la posición de lectura la guarda y recupera la propia aplicación
+  addEventListener('hashchange', () => { if (!isAnchor()) route(true); });
+  addEventListener('pagehide', savePosition);
+  route(true);
   registerSW();
 }
 
 /* ------------------------------------------------------------------ */
 /* Enrutado                                                            */
 /* ------------------------------------------------------------------ */
+const isAnchor = () => /^#(main|s\d+)$/.test(location.hash); // anclas internas de la página: no son rutas
 function parseRoute() {
-  const raw = location.hash.replace(/^#\/?/, '');
+  const raw = isAnchor() ? '' : location.hash.replace(/^#\/?/, '');
   return { parts: raw.split('?')[0].split('/').filter(Boolean) };
 }
 
-async function route() {
+/* Posición de lectura de cada entrada del historial: al volver atrás se recupera el punto (y los desplegables abiertos). */
+let entryId = null, lastY = 0, lastTracked = null, positions = {};
+try { positions = JSON.parse(sessionStorage.getItem('fuku:pos')) || {}; } catch { /* sin sessionStorage */ }
+function savePosition() {
+  if (!entryId) return;
+  positions[entryId] = { y: lastY, open: $$('details', main).map((d) => d.open) };
+  try { sessionStorage.setItem('fuku:pos', JSON.stringify(positions)); } catch { /* modo privado */ }
+}
+function enterEntry() {
+  savePosition();
+  entryId = history.state && history.state.id;
+  if (entryId) return positions[entryId] || null;
+  entryId = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  history.replaceState({ id: entryId }, '');
+  return null;
+}
+
+async function route(navigated) {
+  const saved = navigated === true ? enterEntry() : null;
   const my = ++routeId;
   closePop(); closeNav(); clearInterval(quoteTimer);
   cleanups.forEach((fn) => { try { fn(); } catch { /* ya desmontado */ } });
@@ -58,6 +79,7 @@ async function route() {
   try {
     if (!parts.length) view = renderHome();
     else if (parts[0] === 'creditos') view = renderCredits();
+    else if (parts[0] === 'resumen') view = renderSummary();
     else if (parts.length === 2) view = await renderLesson(parts[0], parts[1], my);
     else view = notFound();
   } catch (e) {
@@ -66,12 +88,15 @@ async function route() {
   }
   if (!view || my !== routeId) return; // llegó otra navegación mientras cargaba
   document.title = view.title ? `${view.title} · ${SITE}` : SITE;
-  window.scrollTo(0, 0);
   main.focus({ preventScroll: true });
   if (view.visited) markVisited(view.visited, view.isExtra);
   updateSidebar();
   setMobileBar(view.nav);
-  track(parts.length ? '/' + parts.join('/') : '/', document.title);
+  if (saved) $$('details', main).forEach((d, i) => { if (saved.open[i] !== undefined) d.open = saved.open[i]; });
+  lastY = saved ? saved.y : 0;
+  window.scrollTo(0, lastY);
+  const path = parts.length ? '/' + parts.join('/') : '/';
+  if (path !== lastTracked) { lastTracked = path; track(path, document.title); } // repetir un test no cuenta como otra visita
   onScroll();
 }
 
@@ -106,7 +131,7 @@ function renderHome() {
     const pct = Math.round((done / u.lessons.length) * 100);
     return `<article class="unit-card">
       <h3><span class="un">${u.id}</span><a href="#/${u.id}/Intro">${esc(u.title)}</a></h3>
-      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de la unidad ${u.id}" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
       <div class="bar-l">${done} de ${u.lessons.length} apartados</div>
       <ul>${u.lessons.map((l) => `<li><a href="#/${u.id}/${l.id}">${esc(l.title)}</a></li>`).join('')}</ul>
     </article>`;
@@ -120,7 +145,12 @@ function renderHome() {
     <div class="cta">${cta}</div>
   </section>
 
-  <div class="video"><iframe src="https://www.youtube.com/embed/b_23Ng5v1uU?rel=0" title="Vídeo de presentación del curso" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <h2>Contenido del curso</h2>
+  <div class="units">${units}</div>
+  <p class="reset-row"><a class="btn sec small" href="#/resumen">Ver mi resumen</a> <button type="button" class="btn sec small" data-reset>Borrar mi progreso</button></p>
+
+  <h2>Presentación</h2>
+  <div class="video">${videoHTML('youtube', 'b_23Ng5v1uU', 'Vídeo de presentación del curso')}</div>
   <details class="fuentes"><summary>Fuentes del vídeo</summary>
     <h4>Fotografías</h4>
     <ul>${['after5', 'after4', 'after7', 'after2', 'after', 'after6'].map((n) => `<li>${n}: Jun Teramoto · CC BY-SA 2.0 (<a href="https://www.flickr.com/photos/jun_teramoto/5634754502/in/album-72157626531816316/" target="_blank" rel="noopener noreferrer">Flickr</a>)</li>`).join('')}</ul>
@@ -129,21 +159,21 @@ function renderHome() {
       <li><a href="https://www.youtube.com/watch?v=T-XeMIHNikg" target="_blank" rel="noopener noreferrer">Terremoto y Tsunami de Japón 2011 [IGEO.TV]</a></li>
       <li><a href="https://vimeo.com/21538681" target="_blank" rel="noopener noreferrer">Arnie Gundersen on Rachel Maddow – Discusses the Fukushima Radiation Plume</a></li>
       <li><a href="https://vimeo.com/45317462" target="_blank" rel="noopener noreferrer">As Japan Says Fukushima Daiichi Disaster Man-Made &amp; Preventable Fears Grow for Nuclear Plants Worldwide</a></li>
-      <li><a href="https://www.youtube.com/watch?v=w3AdFjklR50" target="_blank" rel="noopener noreferrer">Japan Earthquake – Helicopter aerial view video of giant tsunami waves</a></li>
+      <li>Japan Earthquake – Helicopter aerial view video of giant tsunami waves (ya no está disponible)</li>
       <li>Japan Earthquake [near Fukushima] &amp; Tsunami Advisory [recorded live] – NHK World (12/07/2014)</li>
       <li>Japan Fukushima Second Nuclear Reactor Explosion From 9.0 Earthquake</li>
     </ul>
     <h4>Música</h4>
     <ul>
-      <li><a href="https://musicalibre.es/netjuke/search.php?do=list.tracks&col=ar.id&val=434&sort=ar" target="_blank" rel="noopener noreferrer">Fin del reino: S. Salazar. Sin derechos.</a></li>
+      <li><a href="https://web.archive.org/web/20190324125800/http://musicalibre.es/netjuke/search.php?do=list.tracks&col=ar.id&val=434&sort=ar" target="_blank" rel="noopener noreferrer">Fin del reino: S. Salazar. Sin derechos.</a></li>
       <li><a href="https://freemusicarchive.org/music/Ian_Alex_Mac/Cues_Additional/The_Tragedy_of_Loss" target="_blank" rel="noopener noreferrer">The tragedy of loss: Ian Alex Mac. Creative Commons.</a></li>
     </ul>
   </details>
 
   <div class="feat">
-    <div><img src="assets/images/iconos/icon1.png" alt="" loading="lazy"><h3>Material de lectura</h3><p>Textos de lectura acompañados de imágenes que recogen los contenidos generales de cada unidad temática.</p></div>
-    <div><img src="assets/images/iconos/icon2.png" alt="" loading="lazy"><h3>Microvídeos</h3><p>Vídeos cortos que abordan de forma clara y didáctica aspectos concretos de cada unidad. Sigue tu propio ritmo: repite, detén y reflexiona.</p></div>
-    <div><img src="assets/images/iconos/icon3.png" alt="" loading="lazy"><h3>Seguimiento y evaluación</h3><p>Cada unidad termina con un test de corrección automática para que compruebes tu progreso.</p></div>
+    <div><img src="assets/images/iconos/icon1.webp" alt="" loading="lazy"><h3>Material de lectura</h3><p>Textos de lectura acompañados de imágenes que recogen los contenidos generales de cada unidad temática.</p></div>
+    <div><img src="assets/images/iconos/icon2.webp" alt="" loading="lazy"><h3>Microvídeos</h3><p>Vídeos cortos que abordan de forma clara y didáctica aspectos concretos de cada unidad. Sigue tu propio ritmo: repite, detén y reflexiona.</p></div>
+    <div><img src="assets/images/iconos/icon3.webp" alt="" loading="lazy"><h3>Seguimiento y evaluación</h3><p>Cada unidad termina con un test de corrección automática para que compruebes tu progreso.</p></div>
   </div>
 
   <blockquote class="quote" id="cita">${quoteHTML(QUOTES[0])}</blockquote>
@@ -162,11 +192,7 @@ function renderHome() {
     <p>A lo largo del curso encontrarás el botón <span class="btn extra">${ico('search')} ¡Profundiza!</span>. Al pulsarlo accederás a contenido más técnico que te permitirá profundizar en ciertos temas. Ese contenido no es evaluable y su estudio es voluntario.</p>
     <h2>Instálalo en tu móvil</h2>
     <p>Puedes instalar el curso como aplicación (botón «Instalar» de la cabecera o «Añadir a pantalla de inicio»). Los textos que hayas abierto quedan disponibles sin conexión.</p>
-  </section>
-
-  <h2>Contenido del curso</h2>
-  <div class="units">${units}</div>
-  <p class="reset-row"><button type="button" class="btn sec small" data-reset>Borrar mi progreso</button></p>`;
+  </section>`;
 
   let i = 0;
   const box = $('#cita');
@@ -182,8 +208,8 @@ function renderCredits() {
   main.innerHTML = `
   <article class="lesson"><h1>El equipo</h1></article>
   <div class="team">
-    <figure><img src="assets/images/equipo/jesus.jpg" alt="Jesús Benavent" loading="lazy"><figcaption><b>Jesús Benavent Sendra</b><span>Ingeniero Industrial</span><br><a href="https://es.linkedin.com/in/jesusbenavent" target="_blank" rel="noopener noreferrer">${ico('linkedin')} LinkedIn</a></figcaption></figure>
-    <figure><img src="assets/images/equipo/mercedes.jpg" alt="Mercedes Alonso" loading="lazy"><figcaption><b>Mercedes Alonso Ramos</b><span>Ingeniero Industrial. Profesora en la UNED.</span><br><a href="https://es.linkedin.com/in/mercedes-alonso-ramos-7418bb18" target="_blank" rel="noopener noreferrer">${ico('linkedin')} LinkedIn</a></figcaption></figure>
+    <figure><img src="assets/images/equipo/jesus.webp" alt="Jesús Benavent" loading="lazy"><figcaption><b>Jesús Benavent Sendra</b><span>Ingeniero Industrial</span><br><a href="https://es.linkedin.com/in/jesusbenavent" target="_blank" rel="noopener noreferrer">${ico('linkedin')} LinkedIn</a></figcaption></figure>
+    <figure><img src="assets/images/equipo/mercedes.webp" alt="Mercedes Alonso" loading="lazy"><figcaption><b>Mercedes Alonso Ramos</b><span>Ingeniero Industrial. Profesora en la UNED.</span><br><a href="https://es.linkedin.com/in/mercedes-alonso-ramos-7418bb18" target="_blank" rel="noopener noreferrer">${ico('linkedin')} LinkedIn</a></figcaption></figure>
   </div>
   <section class="card-wrap">
     <h2>Agradecimientos y colaboraciones</h2>
@@ -192,7 +218,7 @@ function renderCredits() {
       <li><a href="https://www.foronuclear.org" target="_blank" rel="noopener noreferrer">Foro Nuclear</a></li>
       <li><a href="https://www.jovenesnucleares.org/" target="_blank" rel="noopener noreferrer">Jóvenes Nucleares</a></li>
       <li><a href="https://www.tecnatom.es/" target="_blank" rel="noopener noreferrer">TECNATOM</a></li>
-      <li><a href="https://www.lapizarradeyuri.com/" target="_blank" rel="noopener noreferrer">La Pizarra de Yuri</a></li>
+      <li><a href="https://web.archive.org/web/20160530160815/http://www.lapizarradeyuri.com/" target="_blank" rel="noopener noreferrer">La Pizarra de Yuri</a></li>
       <li>Ángeles Sánchez Elvira. Facultad de Psicología. UNED.</li>
       <li>Manuel Castro. Dpto. Ingeniería Eléctrica, Electrónica y de Control. ETSII. UNED.</li>
       <li>Javier Sanz. Dpto. Ingeniería Energética. ETSII. UNED.</li>
@@ -200,6 +226,32 @@ function renderCredits() {
     </ul>
   </section>`;
   return { title: 'El equipo' };
+}
+
+/* Resumen final imprimible: apartados vistos y mejor nota de cada test. Todo sale de este dispositivo. */
+function renderSummary() {
+  const rows = course.units.map((u) => ({
+    u, q: progress.quiz[u.id], total: u.lessons.length,
+    seen: u.lessons.filter((l) => progress.visited[`${u.id}/${l.id}`]).length,
+  }));
+  const add = (list, fn) => list.reduce((a, r) => a + fn(r), 0);
+  const done = rows.filter((r) => r.q);
+  main.innerHTML = `<article class="lesson">
+    <h1>Resumen del curso</h1>
+    <div class="prose">
+      <p><b>El accidente nuclear de Fukushima</b><br>OpenCourseWare · UNED</p>
+      <label class="sum-name">Nombre <input type="text" autocomplete="name" maxlength="80" placeholder="Escríbelo si quieres que salga impreso"></label>
+      <p>Fecha: ${new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+      <div class="table-wrap"><table class="data"><thead><tr><th>Unidad</th><th>Apartados vistos</th><th>Mejor resultado</th></tr></thead>
+      <tbody>${rows.map((r) => `<tr><td>${r.u.id}. ${esc(r.u.title)}</td><td>${r.seen} de ${r.total}</td><td>${r.q ? `${r.q.best}/${r.q.total}` : 'Sin hacer'}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><th>Total</th><th>${add(rows, (r) => r.seen)} de ${add(rows, (r) => r.total)}</th><th>${done.length ? `${add(done, (r) => r.q.best)}/${add(done, (r) => r.q.total)}` : 'Sin hacer'}</th></tr></tfoot></table></div>
+      <p class="muted"><small>Resumen personal generado con los datos guardados en este dispositivo. No es un título ni una acreditación oficial de la UNED. El nombre no se guarda ni se envía.</small></p>
+      <button type="button" class="btn no-print" id="sum-print">Imprimir o guardar como PDF</button>
+    </div>
+  </article>`;
+  $('#sum-print').onclick = () => window.print();
+  enhance($('.prose', main));
+  return { title: 'Resumen del curso' };
 }
 
 const notFound = () => {
@@ -278,6 +330,7 @@ async function renderLesson(uid, lid, my) {
     html += `<h2 class="sec">Capítulos</h2><ol class="chapters">${unit.lessons.filter((l) => l.id !== 'Intro').map((l) =>
       `<li><a href="#/${uid}/${l.id}"><span class="n">${l.type === 'quiz' ? ico('check') : esc(l.title.split(' ')[0])}</span><span>${esc(l.type === 'quiz' ? 'Cuestionario de autoevaluación' : l.title.replace(/^[\d.]+\s*/, ''))}</span></a></li>`).join('')}</ol>`;
   }
+  html = lazyVideos(html);
   main.innerHTML = `<article class="lesson">
     <p class="eyebrow">${eyebrow(unit, isExtra)}</p>
     <h1>${esc(meta.title)}</h1>
@@ -295,6 +348,7 @@ async function renderLesson(uid, lid, my) {
     toc.innerHTML = `<summary>En esta página</summary><ol>${heads.map((h) => `<li><a href="#${h.id}">${esc(h.textContent)}</a></li>`).join('')}</ol>`;
     prose.before(toc);
   }
+  enhance(prose);
   // animaciones interactivas incrustadas (sustituyen a las antiguas infografías Flash)
   $$('.anim[data-anim="tsunami"]', prose).forEach((el) => {
     import('./tsunami.js').then((m) => { if (my === routeId) cleanups.push(m.mountTsunami(el)); })
@@ -306,6 +360,10 @@ async function renderLesson(uid, lid, my) {
 /* ------------------------------------------------------------------ */
 /* Autoevaluación                                                      */
 /* ------------------------------------------------------------------ */
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const PINNED = /anteriores|^\W*ninguna? |^\W*nada\b/i; // «Ninguna de ellas», «…varios de los anteriores»: siempre al final
+const shuffleOptions = (q) => ({ ...q, options: [...shuffle(q.options.filter((o) => !PINNED.test(o.text))), ...q.options.filter((o) => PINNED.test(o.text))] });
+
 async function renderQuiz(unit, meta, my) {
   main.innerHTML = '<p class="loading">Cargando…</p>';
   const res = await fetch(`content/${unit.id}/auto.json`);
@@ -313,25 +371,41 @@ async function renderQuiz(unit, meta, my) {
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const data = await res.json();
   if (my !== routeId) return null;
+  return paintQuiz(unit, meta, data.questions, false);
+}
+
+/* review: repaso de las preguntas falladas; no cambia la nota guardada */
+function paintQuiz(unit, meta, questions, review) {
+  const data = { questions: questions.map(shuffleOptions) };
   const best = progress.quiz[unit.id];
 
   main.innerHTML = `<article class="lesson">
     <p class="eyebrow">${eyebrow(unit, false)}</p>
     <h1>${esc(meta.title)}</h1>
-    <p class="muted">Responde a las preguntas y pulsa «Evaluar». Puedes repetir el test todas las veces que quieras.${best ? ` Tu mejor resultado: <b>${best.best}/${best.total}</b>.` : ''}</p>
+    <p class="muted">${review ? 'Repaso de las preguntas falladas. No cambia tu nota guardada.' : 'Responde a las preguntas y pulsa «Evaluar». Puedes repetir el test todas las veces que quieras.'}${best ? ` Tu mejor resultado: <b>${best.best}/${best.total}</b>.` : ''}</p>
     <form class="quiz" novalidate>
       <div class="res" id="res" hidden></div>
       ${data.questions.map(questionHTML).join('')}
       <div class="actions">
         <button class="btn" type="submit" id="go">Evaluar</button>
-        <button class="btn sec" type="button" id="retry" hidden>Repetir el test</button>
+        <button class="btn" type="button" id="review" hidden></button>
+        <button class="btn sec" type="button" id="retry" hidden>Repetir el test completo</button>
       </div>
     </form>
     ${pager(unit, meta.id, false, meta)}
   </article>`;
 
   const form = $('.quiz', main);
-  form.addEventListener('submit', (e) => { e.preventDefault(); evaluate(form, data, unit); });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const failed = evaluate(form, data, unit, review), b = $('#review', form);
+    b.hidden = !failed.length;
+    b.textContent = failed.length === 1 ? 'Repasar la pregunta fallada' : `Repasar las ${failed.length} falladas`;
+    b.onclick = () => {
+      paintQuiz(unit, meta, questions.filter((q) => failed.includes(q.n)), true);
+      window.scrollTo(0, 0); main.focus({ preventScroll: true });
+    };
+  });
   $('#retry', form).addEventListener('click', () => { route(); });
   return { title: meta.title, visited: `${unit.id}/auto`, nav: navFor(unit, meta.id, false, meta) };
 }
@@ -346,14 +420,15 @@ function questionHTML(q, i) {
   </fieldset>`;
 }
 
-function evaluate(form, data, unit) {
+function evaluate(form, data, unit, review) {
   let score = 0, unanswered = 0;
+  const failed = [];
   data.questions.forEach((q, i) => {
     const fs = $(`.q[data-i="${i}"]`, form);
     const chosen = $$('input:checked', fs).map((x) => +x.value);
     if (!chosen.length) unanswered++;
     const right = q.options.map((o, j) => (o.correct ? j : -1)).filter((j) => j >= 0);
-    if (chosen.length === right.length && right.every((j) => chosen.includes(j))) score++;
+    if (chosen.length === right.length && right.every((j) => chosen.includes(j))) score++; else failed.push(q.n);
     fs.classList.add('done');
     $$('.opt', fs).forEach((lab, j) => {
       const isRight = q.options[j].correct, isChosen = chosen.includes(j);
@@ -376,11 +451,14 @@ function evaluate(form, data, unit) {
   res.innerHTML = `<b>Has acertado ${score} de ${total} preguntas</b> (${pct} %)<div class="bar"><i style="width:${pct}%"></i></div>${msg}${unanswered ? ` <span>(${unanswered} sin responder)</span>` : ''}`;
   $('#go', form).hidden = true;
   $('#retry', form).hidden = false;
-  const prev = progress.quiz[unit.id];
-  progress.quiz[unit.id] = { best: Math.max(score, prev ? prev.best : 0), total, last: score, at: Date.now() };
-  saveProgress();
-  updateSidebar();
+  if (!review) {
+    const prev = progress.quiz[unit.id];
+    progress.quiz[unit.id] = { best: Math.max(score, prev ? prev.best : 0), total, last: score, at: Date.now() };
+    saveProgress();
+    updateSidebar();
+  }
   form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  return failed;
 }
 
 /* ------------------------------------------------------------------ */
@@ -391,6 +469,7 @@ function renderSidebar() {
     <a class="top-link" href="#/">${ico('home')} Inicio</a>
     ${course.units.map((u) => `<details data-u="${u.id}"><summary><span class="un">${u.id}</span><span>${esc(u.title)}</span></summary>
       <ol>${u.lessons.map((l) => `<li><a href="#/${u.id}/${l.id}" data-k="${u.id}/${l.id}"><span>${esc(l.title)}</span><span class="slot tick"></span></a></li>`).join('')}</ol></details>`).join('')}
+    <a class="top-link" href="#/resumen">Mi resumen</a>
     <a class="top-link" href="#/creditos">Equipo</a>
     <div class="side-foot">
       <p class="muted" id="prog-count"></p>
@@ -425,15 +504,86 @@ function updateSidebar() {
   const openU = cur ? cur.split('/')[0] : null;
   $$('#side details').forEach((d) => { if (d.dataset.u === openU) d.open = true; });
   const c = $('#side a.cur');
-  if (c && matchMedia('(min-width:1000px)').matches) c.scrollIntoView({ block: 'nearest' });
+  if (c && wide.matches) c.scrollIntoView({ block: 'nearest' });
 }
 
-const openNav = () => { document.body.classList.add('nav-open'); $('#btn-menu').setAttribute('aria-expanded', 'true'); };
-function closeNav() { document.body.classList.remove('nav-open'); $('#btn-menu').setAttribute('aria-expanded', 'false'); }
+const wide = matchMedia('(min-width:1000px)');
+let navOpener = null;
+// En móvil, el índice cerrado queda fuera del recorrido del teclado y de los lectores de pantalla
+const syncNav = () => { $('#side').inert = !wide.matches && !document.body.classList.contains('nav-open'); };
+function openNav(e) {
+  navOpener = e && e.currentTarget;
+  document.body.classList.add('nav-open'); $('#btn-menu').setAttribute('aria-expanded', 'true'); syncNav();
+  const a = $('#side a.cur') || $('#side a');
+  if (a) { a.focus({ preventScroll: true }); a.scrollIntoView({ block: 'nearest' }); }
+}
+function closeNav() {
+  const back = document.body.classList.contains('nav-open') && $('#side').contains(document.activeElement);
+  document.body.classList.remove('nav-open'); $('#btn-menu').setAttribute('aria-expanded', 'false'); syncNav();
+  if (back && navOpener) navOpener.focus({ preventScroll: true });
+}
 
 /* ------------------------------------------------------------------ */
 /* Ventanas emergentes de términos, imágenes y búsqueda                */
 /* ------------------------------------------------------------------ */
+/* Vídeos: solo se muestra la carátula; el reproductor (y sus cookies) se carga al pulsar. */
+function videoHTML(kind, id, title) {
+  return `<button type="button" class="vid" data-kind="${kind}" data-id="${id}" data-title="${esc(title)}" aria-label="Reproducir vídeo: ${esc(title)}">
+    ${kind === 'youtube' ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
+    <span class="vid-t">${esc(title)}</span><span class="vid-p">${ico('play')}</span></button>`;
+}
+function lazyVideos(html) {
+  return html.replace(/<iframe\b[^>]*?src="https:\/\/(?:www\.youtube\.com\/embed|player\.vimeo\.com\/video)\/([\w-]+)[^>]*><\/iframe>/g, (tag, id) => {
+    const t = new DOMParser().parseFromString(tag, 'text/html').querySelector('iframe').title;
+    return videoHTML(tag.includes('vimeo.com') ? 'vimeo' : 'youtube', id, t || 'Vídeo');
+  });
+}
+function playVideo(btn) {
+  const f = document.createElement('iframe'), { kind, id, title } = btn.dataset;
+  f.src = kind === 'vimeo' ? `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1` : `https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1`;
+  f.title = title; f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  btn.replaceWith(f); f.focus();
+}
+
+/* Mejoras de lectura sobre el HTML de la lección: tablas anchas, imágenes ampliables con teclado y días plegables. */
+const ZOOM = '.prose figure img, .prose .timeline-body img';
+function enhance(prose) {
+  $$(ZOOM).forEach((im) => {
+    if (im.closest('a')) return;
+    im.tabIndex = 0; im.setAttribute('role', 'button');
+    im.setAttribute('aria-label', 'Ampliar imagen' + (im.alt ? ': ' + im.alt : ''));
+  });
+  const wraps = $$('.table-wrap', prose);
+  if (wraps.length) {
+    const check = (w) => {
+      const over = w.scrollWidth > w.clientWidth + 2;
+      w.classList.toggle('ov', over);
+      w.classList.toggle('end', over && w.scrollLeft + w.clientWidth >= w.scrollWidth - 4);
+      if (over) { w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Tabla desplazable'); }
+      else { w.removeAttribute('tabindex'); w.removeAttribute('role'); w.removeAttribute('aria-label'); }
+    };
+    const ro = new ResizeObserver((es) => es.forEach((e) => check(e.target)));
+    wraps.forEach((w) => {
+      if (!$('tr > :first-child[colspan]', w)) w.classList.add('stick'); // primera columna fija
+      w.addEventListener('scroll', () => check(w), { passive: true });
+      ro.observe(w);
+    });
+    cleanups.push(() => ro.disconnect());
+  }
+  const days = $$('details.day', prose);
+  if (days.length) {
+    const p = document.createElement('p');
+    p.className = 'day-all';
+    p.innerHTML = '<button type="button" class="btn sec small"></button>';
+    const b = $('button', p), allOpen = () => days.every((d) => d.open);
+    const label = () => { b.textContent = allOpen() ? 'Cerrar todos los días' : 'Abrir todos los días'; };
+    b.onclick = () => { const open = !allOpen(); days.forEach((d) => { d.open = open; }); };
+    days.forEach((d) => d.addEventListener('toggle', label));
+    label(); days[0].before(p);
+  }
+}
+
 let termSeq = 0;
 function closePop() { const p = $('#pop'); p.hidden = true; delete p.dataset.for; }
 function positionPop(btn, pop) {
@@ -515,14 +665,15 @@ function updateThemeBtn() {
   $('#btn-theme').innerHTML = ico(currentTheme() === 'dark' ? 'sun' : 'moon');
 }
 
-let toastTimer;
+let toastTimer, pending = null; // pending: aviso con botón (nueva versión); vuelve a salir cuando acaba uno temporal
 function toast(msg, action) {
+  if (action) pending = { msg, action };
   const t = $('#toast');
   t.innerHTML = `<span>${esc(msg)}</span>${action ? `<button>${esc(action.label)}</button>` : ''}`;
   if (action) $('button', t).onclick = action.fn;
   t.classList.add('show');
   clearTimeout(toastTimer);
-  if (!action) toastTimer = setTimeout(() => t.classList.remove('show'), 4000);
+  if (!action) toastTimer = setTimeout(() => (pending ? toast(pending.msg, pending.action) : t.classList.remove('show')), 4000);
 }
 
 let installEvt = null;
@@ -534,6 +685,7 @@ function onScroll() {
   if (ticking) return;
   ticking = true;
   requestAnimationFrame(() => {
+    lastY = scrollY;
     const max = document.documentElement.scrollHeight - innerHeight;
     $('#prog').style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
     ticking = false;
@@ -556,7 +708,10 @@ function setupChrome() {
     store.set('theme', t);
     updateThemeBtn();
   };
-  $('#btn-menu').onclick = () => (document.body.classList.contains('nav-open') ? closeNav() : openNav());
+  $('#btn-menu').onclick = (e) => (document.body.classList.contains('nav-open') ? closeNav() : openNav(e));
+  wide.addEventListener('change', closeNav);
+  syncNav();
+  $('.skip').onclick = (e) => { e.preventDefault(); main.focus(); main.scrollIntoView(); };
   $('#mb-menu').onclick = openNav;
   setupFeedback();
   $('#scrim').onclick = closeNav;
@@ -566,7 +721,7 @@ function setupChrome() {
   const openSearch = () => { dlg.showModal(); q.select(); };
   $('#btn-search').onclick = openSearch;
   q.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => doSearch(q.value), 120); });
-  q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const a = $('#s-res a'); if (a) a.click(); } });
+  q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(searchTimer); doSearch(q.value).then(() => { const a = $('#s-res a'); if (a) a.click(); }); } });
   $('#s-res').addEventListener('click', (e) => { if (e.target.closest('a')) dlg.close(); });
   $('#lightbox').addEventListener('click', () => $('#lightbox').close());
   const rst = $('#reset');
@@ -578,17 +733,21 @@ function setupChrome() {
     if (term) return openPop(term);
     if (e.target.closest('.pclose')) return closePop();
     if (!e.target.closest('#pop')) closePop();
-    const img = e.target.closest('.prose figure img, .prose .timeline-body img');
-    if (img) return openLightbox(img);
+    const vid = e.target.closest('.vid');
+    if (vid) return playVideo(vid);
+    const img = e.target.closest(ZOOM);
+    if (img && !img.closest('a')) return openLightbox(img);
     const toc = e.target.closest('.toc a');
     if (toc) { e.preventDefault(); const t = document.getElementById(toc.getAttribute('href').slice(1)); if (t) t.scrollIntoView({ behavior: 'smooth' }); }
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { closePop(); closeNav(); }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches(ZOOM)) { e.preventDefault(); return openLightbox(e.target); }
     const typing = /^(input|textarea|select)$/i.test(document.activeElement.tagName);
     if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)) { e.preventDefault(); openSearch(); }
   });
   addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('beforeprint', () => $$('details.day').forEach((d) => { d.open = true; }));
   addEventListener('resize', closePop);
   addEventListener('offline', () => toast('Sin conexión: se muestran los contenidos ya guardados.'));
   addEventListener('online', () => toast('Conexión recuperada.'));
@@ -694,6 +853,7 @@ function setupFeedback() {
 
 function registerSW() {
   if (!('serviceWorker' in navigator)) return;
+  let firstInstall = !navigator.serviceWorker.controller;
   const go = async () => {
     try {
       const reg = await navigator.serviceWorker.register('sw.js');
@@ -704,7 +864,10 @@ function registerSW() {
         w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) ask(w); });
       });
       let reloading = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloading) { reloading = true; location.reload(); } });
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (firstInstall) { firstInstall = false; return; } // primera visita: no hay versión anterior que sustituir
+        if (!reloading) { reloading = true; location.reload(); }
+      });
     } catch (e) { console.warn('Service worker no disponible', e); }
   };
   if (document.readyState === 'complete') go(); else addEventListener('load', go);

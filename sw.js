@@ -2,17 +2,19 @@
    - Al instalar guarda la interfaz y TODO el texto del curso (fragmentos HTML, tests e índice de búsqueda).
    - Imágenes y PDF se guardan al visitarlos (cache-first).
    - Sube VERSION cada vez que publiques cambios para forzar la actualización en los móviles. */
-const VERSION = 'v9';
+const VERSION = 'v10';
 const SHELL = `fuku-shell-${VERSION}`;
-const RUNTIME = `fuku-media-${VERSION}`;
+// Las imágenes no dependen de VERSION: así se conservan al actualizar. Si cambias una imagen, ponle otro nombre
+// (o sube este número para que todos las descarguen de nuevo).
+const RUNTIME = 'fuku-media-1';
 const MAX_MEDIA = 400; // nº máximo de imágenes/PDF en caché
 
 const CRITICAL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/config.js', 'manifest.webmanifest', 'data/course.json'];
 const OPTIONAL = [
   'js/tsunami.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
-  'assets/images/logo.png', 'assets/images/logo_uned.png', 'assets/images/CC.png',
-  'assets/images/iconos/icon1.png', 'assets/images/iconos/icon2.png', 'assets/images/iconos/icon3.png',
+  'assets/images/logo_uned.webp', 'assets/images/CC.webp',
+  'assets/images/iconos/icon1.webp', 'assets/images/iconos/icon2.webp', 'assets/images/iconos/icon3.webp',
 ];
 
 // Descarga saltando la caché HTTP del navegador/servidor: así una versión nueva nunca guarda contenido antiguo.
