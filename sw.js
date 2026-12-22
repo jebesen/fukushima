@@ -2,7 +2,7 @@
    - Al instalar guarda la interfaz y TODO el texto del curso (fragmentos HTML, tests e índice de búsqueda).
    - Imágenes y PDF se guardan al visitarlos (cache-first).
    - Sube VERSION cada vez que publiques cambios para forzar la actualización en los móviles. */
-const VERSION = 'v10';
+const VERSION = 'v11';
 const SHELL = `fuku-shell-${VERSION}`;
 // Las imágenes no dependen de VERSION: así se conservan al actualizar. Si cambias una imagen, ponle otro nombre
 // (o sube este número para que todos las descarguen de nuevo).

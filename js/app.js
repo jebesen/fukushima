@@ -145,10 +145,6 @@ function renderHome() {
     <div class="cta">${cta}</div>
   </section>
 
-  <h2>Contenido del curso</h2>
-  <div class="units">${units}</div>
-  <p class="reset-row"><a class="btn sec small" href="#/resumen">Ver mi resumen</a> <button type="button" class="btn sec small" data-reset>Borrar mi progreso</button></p>
-
   <h2>Presentación</h2>
   <div class="video">${videoHTML('youtube', 'b_23Ng5v1uU', 'Vídeo de presentación del curso')}</div>
   <details class="fuentes"><summary>Fuentes del vídeo</summary>
@@ -192,7 +188,11 @@ function renderHome() {
     <p>A lo largo del curso encontrarás el botón <span class="btn extra">${ico('search')} ¡Profundiza!</span>. Al pulsarlo accederás a contenido más técnico que te permitirá profundizar en ciertos temas. Ese contenido no es evaluable y su estudio es voluntario.</p>
     <h2>Instálalo en tu móvil</h2>
     <p>Puedes instalar el curso como aplicación (botón «Instalar» de la cabecera o «Añadir a pantalla de inicio»). Los textos que hayas abierto quedan disponibles sin conexión.</p>
-  </section>`;
+  </section>
+
+  <h2>Contenido del curso</h2>
+  <div class="units">${units}</div>
+  <p class="reset-row"><a class="btn sec small" href="#/resumen">Ver mi resumen</a> <button type="button" class="btn sec small" data-reset>Borrar mi progreso</button></p>`;
 
   let i = 0;
   const box = $('#cita');
@@ -711,6 +711,7 @@ function setupChrome() {
   $('#btn-menu').onclick = (e) => (document.body.classList.contains('nav-open') ? closeNav() : openNav(e));
   wide.addEventListener('change', closeNav);
   syncNav();
+  $('#year').textContent = new Date().getFullYear(); // año en curso en el pie de página
   $('.skip').onclick = (e) => { e.preventDefault(); main.focus(); main.scrollIntoView(); };
   $('#mb-menu').onclick = openNav;
   setupFeedback();

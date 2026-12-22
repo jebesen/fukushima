@@ -61,7 +61,7 @@ git commit -m "Descripción del cambio"
 git push
 ```
 
-Y **sube el número de `VERSION` en `sw.js`** (`'v10'` → `'v11'`…) cada vez que publiques cambios: los móviles con la app instalada
+Y **sube el número de `VERSION` en `sw.js`** (`'v11'` → `'v12'`…) cada vez que publiques cambios: los móviles con la app instalada
 verán el aviso «Hay una nueva versión del curso» y actualizarán con un toque. Si no cambia `VERSION`, pueden seguir viendo la versión anterior.
 
 Para ver tu comentario en la hoja o las visitas, no hay que hacer nada más (ver el apartado siguiente).
